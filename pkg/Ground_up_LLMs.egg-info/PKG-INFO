@@ -1,0 +1,24 @@
+Metadata-Version: 2.4
+Name: Ground-up-LLMs
+Version: 1.0.20
+Summary: Implementing a GPT like architecture
+Requires-Python: <3.14,>=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: torch<2.6,>=2.2.2; sys_platform == "darwin" and platform_machine == "x86_64" and python_version <= "3.14"
+Requires-Dist: torch>=2.6.0; sys_platform == "darwin" and platform_machine == "arm64" and python_version <= "3.14"
+Requires-Dist: torch>=2.6.0; sys_platform == "linux" and python_version <= "3.14"
+Requires-Dist: torch>=2.6.0; sys_platform == "win32" and python_version <= "3.14"
+Requires-Dist: tensorflow>=2.16.2; sys_platform == "darwin" and platform_machine == "x86_64" and python_version < "3.13"
+Requires-Dist: tensorflow>=2.18.0; sys_platform == "darwin" and platform_machine == "arm64" and python_version < "3.13"
+Requires-Dist: tensorflow-cpu>=2.18.0; sys_platform == "linux" and platform_machine == "x86_64" and python_version < "3.13"
+Requires-Dist: tensorflow>=2.18.0; sys_platform == "linux" and platform_machine == "aarch64" and python_version < "3.13"
+Requires-Dist: tensorflow-cpu>=2.18.0; sys_platform == "win32" and python_version < "3.13"
+Requires-Dist: jupyterlab>=4.0
+Requires-Dist: tiktoken>=0.5.1
+Requires-Dist: matplotlib>=3.7.1
+Requires-Dist: tqdm>=4.66.1
+Requires-Dist: numpy>=1.26
+Requires-Dist: pandas>=2.2.1
+Requires-Dist: pip>=25.0.1
+
+# Ground-up-LLMs
