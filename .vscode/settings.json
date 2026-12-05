@@ -1,0 +1,4 @@
+{
+    "python-envs.defaultEnvManager": "sheeptao.pixi:pixi",
+    "python-envs.defaultPackageManager": "sheeptao.pixi:pixi"
+}

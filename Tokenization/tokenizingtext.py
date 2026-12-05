@@ -1,19 +1,36 @@
 import os
 import re
 import urllib.request
-import tiktoken
+import torch
+import tiktoken # already has BPE 
+
+tokenizer = tiktoken.encoding_for_model("gpt2") # we can use this tokenizer to tokenize the text and get the token ids for each word in the text. 
+
 url = ("https://raw.githubusercontent.com/rasbt/LLMs-from-scratch/refs/heads/main/ch02/01_main-chapter-code/the-verdict.txt") 
-file_path = "the-verdict.txt"
-urllib.request.urlretrieve(url, file_path)
+from pathlib import Path
+file_path = Path(__file__).resolve().parent.parent / "data" / "the-verdict.txt"
+
+if not file_path.exists():
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(url, file_path)
 
 with open(file_path, "r", encoding="utf-8") as f:
     text = f.read()
+
 
 result = re.split(r'([,:;.?_!"()\']|--|\s)', text)
 result = [token for token in result if token.strip() != '']
 total_words = sorted(set(result))
 vocab_size = len(total_words)
 vocab = {word: integer for integer, word in enumerate(total_words)} #we have this vocab now we assign token ids to each word in voca
+
+
+token_ids = tokenizer.encode(text)
+print(len(token_ids))
+
+
+
+"""
 class SimpleTokenizer:
     def __init__(self, vocab):
         self.vocab = vocab
@@ -30,9 +47,4 @@ class SimpleTokenizer:
         return ''.join(tokens)
 
 tokenizer = SimpleTokenizer(vocab);
-
-text = """"It's the last he painted, you know,"
- Mrs. Gisburn said with pardonable pride."""
-token_ids = tokenizer.encode(text)
-print("Token IDs:", token_ids)
-print("Decoded text:", tokenizer.decode(token_ids))
+""" 
