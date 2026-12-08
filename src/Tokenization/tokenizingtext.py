@@ -17,19 +17,6 @@ if not file_path.exists():
 with open(file_path, "r", encoding="utf-8") as f:
     text = f.read()
 
-
-result = re.split(r'([,:;.?_!"()\']|--|\s)', text)
-result = [token for token in result if token.strip() != '']
-total_words = sorted(set(result))
-vocab_size = len(total_words)
-vocab = {word: integer for integer, word in enumerate(total_words)} #we have this vocab now we assign token ids to each word in voca
-
-
-token_ids = tokenizer.encode(text)
-print(len(token_ids))
-
-
-
 """
 class SimpleTokenizer:
     def __init__(self, vocab):
