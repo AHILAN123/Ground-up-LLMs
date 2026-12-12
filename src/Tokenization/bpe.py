@@ -230,8 +230,7 @@ class BPETokenizer:
 
 
 if __name__ == "__main__":
-    text = (Path(__file__).resolve().parent.parent / "data" / "the-verdict.txt").read_text(encoding="utf-8")
-    tokenizer = BPETokenizer.train(text, vocab_size=1000)
+    tokenizer = BPETokenizer.load(Path(__file__).resolve().parent / "tokenizer.json")  # made by train.py
     sample = "Hello, do you like tea? <|endoftext|> In the sunlit terraces of someunknownPlace."
     ids = tokenizer.encode(sample, allowed_special="all")
     print("vocab size:", tokenizer.n_vocab)
